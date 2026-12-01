@@ -4,12 +4,12 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install && npm install typescript -g
+RUN npm ci --omit=dev
 
 COPY tsconfig.json tsconfig.json
 
 COPY *.ts ./
 
-RUN tsc
+RUN npx tsc
 
 CMD [ "node", "dist/index.js" ]
